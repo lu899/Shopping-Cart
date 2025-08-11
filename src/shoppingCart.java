@@ -49,4 +49,8 @@ public class shoppingCart {
         }
         return total;
     }
+
+    public void clearCart(){
+        cartItems.clear();
+    }
 }

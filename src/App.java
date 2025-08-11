@@ -98,5 +98,6 @@ public class App {
         } else {
             System.out.println("Sorry not enought cash!! Security!!");
         }
+        cart.clearCart();
     }
 }
