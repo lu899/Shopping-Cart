@@ -1,13 +1,19 @@
 import java.util.*;
 
 public class shoppingCart {
-    private ArrayList<cartItem> cartItems = new ArrayList<>();
+    public ArrayList<cartItem> cartItems = new ArrayList<>();
     private int total = 0;
     private Scanner scanner = new Scanner(System.in);
 
     public void addToCart(Product product, int quantity){
-        cartItem item = new cartItem(product, quantity);
-        cartItems.add(item);
+        for(cartItem item : cartItems){
+            if(item.getItem().getId() == product.getId()){
+                item.setQuantity(item.getQuantity() + quantity);
+                return;
+            }
+        }
+        cartItem newItem = new cartItem(product, quantity);
+        cartItems.add(newItem);
     }
 
     public void removeFromCart(int productId){
@@ -23,7 +29,7 @@ public class shoppingCart {
                     if (amount >= cartItem.getQuantity()) {
                         iterator.remove();
                     } else if (amount > 0) {
-                        cartItem.setQuantity(amount);
+                        cartItem.setQuantity(cartItem.getQuantity() - amount);
                     } else {
                         System.out.println("Invalid amount.");
                     }
@@ -44,6 +50,7 @@ public class shoppingCart {
     }
 
     public int calculateTotal(){
+        total = 0;
         for (cartItem cartItem : cartItems) {
             total += cartItem.getSubTotal();
         }

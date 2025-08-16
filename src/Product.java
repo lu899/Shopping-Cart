@@ -1,12 +1,14 @@
 public class Product {
     private String name;
+    private String imgUrl;
     private int id;
     private int price;
 
-    public Product(int id, String name, int price){
+    public Product(int id, String name, int price, String imgUrl){
         this.id = id;
         this.name = name;
         this.price = price;
+        this.imgUrl = imgUrl;
     }
 
     public int getId(){
@@ -19,6 +21,10 @@ public class Product {
 
     public String getName(){
         return this.name;
+    }
+
+    public String getUrl(){
+        return this.imgUrl;
     }
 
     @Override

@@ -16,7 +16,7 @@ public class cartItem {
     }
 
     public void setQuantity(int amount){
-        this.quantity -= amount;
+        this.quantity = amount;
     }
 
     public int getSubTotal(){

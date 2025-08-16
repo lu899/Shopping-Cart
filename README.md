@@ -1,5 +1,4 @@
 ## Introduction
 
-This is a simple shopping cart that allows you to buy products from my make-shift supermarket.
-
-You can view the products available, add them to your cart, view tour cart and even remove items when done shopping you checkout and your shopping cart is now empty.
+This is the GUI Version of the shopping cart.
+You can view the products, add them to your cart, view your cart then checkout.
